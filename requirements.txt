@@ -1,0 +1,15 @@
+# Versions recorded in results/run_summaries/*.json (training environment, Kaggle, Python 3.13)
+torch==2.11.0
+transformers==5.20.2
+datasets==4.8.5
+scikit-learn==1.6.1
+# Other packages used by the notebooks and figure scripts (versions not recorded during the runs)
+numpy
+pandas
+pyarrow
+sentencepiece
+beautifulsoup4
+datasketch
+langdetect
+matplotlib
+python-docx

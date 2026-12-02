@@ -1,0 +1,38 @@
+% Table 4 -- requires \usepackage{booktabs,tabularx,pdflscape} (place inside landscape if needed)
+\begin{table*}[p]
+\centering
+\caption{Proposed evaluation protocol for email-threat classifiers. Requirement levels follow RFC 2119: MUST is required before claiming real-world performance; SHOULD is recommended. The evidence column shows what happened in this study when each requirement was or was not met.}
+\label{tab:protocol}
+\scriptsize
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\textwidth}{@{}l l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{0.12\textwidth} >{\raggedright\arraybackslash}p{0.12\textwidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{0.11\textwidth}@{}}
+\toprule
+\textbf{ID} & \textbf{Level} & \textbf{Requirement} & \textbf{Failure prevented} & \textbf{What to report} & \textbf{Evidence from this study} & \textbf{Pitfall addressed [11]} \\
+\midrule
+\multicolumn{7}{@{}l}{\textbf{\textit{A. Data}}} \\
+\textbf{R1} & \textbf{MUST} & Document each source's collection period and class composition, and test whether class and era are confounded. & Era or style shortcut learning & Source $\times$ period $\times$ class table or figure & v5 had only pre-2009 legitimate mail (Fig. 2) and flagged 92.9\% of real modern mail. & Sampling bias; spurious correlations \\
+\textbf{R2} & \textbf{MUST} & Remove exact and near-duplicates across all splits (e.g., MinHash Jaccard $\geq$ 0.9), and drop added training emails that resemble any test email. & Inflated scores from memorised copies & Emails removed at each step & 8,775 near-duplicates removed from the pool; 20 added emails dropped by the train--test guard. & Data snooping \\
+\textbf{R3} & \textbf{MUST} & Split by group, not by email: keep a seed email with its variants, and all emails of one sender, in the same split. & Leakage of paraphrases or sender style into the test set & Groups per split; group overlap between splits (must be 0) & 1,166 PhishFuzzer groups split 584 / 582; none of the 87 test senders appears in training. & Data snooping \\
+\textbf{R4} & \textbf{SHOULD} & Mask corpus fingerprints and report a source-prediction probe. & Learning the corpus instead of the class & Within-class source-prediction macro-F1 & Probe still reached 0.960 (legitimate) and 0.951 (phishing) after masking, so in-distribution scores are optimistic. & Spurious correlations \\
+\addlinespace
+\multicolumn{7}{@{}l}{\textbf{\textit{B. Evaluation}}} \\
+\textbf{R5} & \textbf{MUST} & Evaluate on real, present-day legitimate mail from senders unseen in training. & Over-trust in synthetic benign data & Legitimate FPR on the real held-out set & Synthetic data cut benchmark FPR to 27.0\%, but real-mail FPR stayed at 88.5\%; adding real mail cut it to 3.4\%. & Lab-only evaluation \\
+\textbf{R6} & \textbf{MUST} & Report the legitimate false-positive rate (FPR) alongside recall; never report recall on malicious-only sets alone. & Rewarding over-flagging & FPR and recall for every test set & v5 caught 97.4\% of 2023--25 phishing while flagging 92.9\% of real legitimate mail. & Inappropriate performance measures; base-rate fallacy \\
+\textbf{R7} & \textbf{MUST} & Report a threshold-free measure (ROC-AUC or AP) and the FPR--recall trade-off. & Hidden lack of separability & AUC or AP; threshold sweep & On real mail v5 scored AUC 0.345 (below chance); even at threshold 0.999 it flagged 91.8\%. & Inappropriate performance measures \\
+\textbf{R8} & \textbf{MUST} & Use identical test rows for every compared model or data version. & Unfair or non-reproducible comparisons & Test-set size and checksum & One frozen 10,730-email test set and the same five external sets for all versions. & --- \\
+\textbf{R9} & \textbf{SHOULD} & Include adversarially perturbed text in the evaluation. & Overstated robustness & FPR and recall on the perturbed set & All six models flagged 60.4--71.7\% of perturbed legitimate emails (IWSPA-AP). & Inappropriate threat model \\
+\textbf{R10} & \textbf{SHOULD} & Report calibration (expected calibration error, ECE). & Misleading confidence scores & ECE; reliability diagram & PhishFuzzer ECE: 0.882 for v5 versus 0.083 for the ensemble. & --- \\
+\addlinespace
+\multicolumn{7}{@{}l}{\textbf{\textit{C. Uncertainty and reporting}}} \\
+\textbf{R11} & \textbf{MUST} & Give 95\% confidence intervals; resample groups (senders, seed groups) when observations are grouped. & False precision & Interval for every headline metric & Ensemble real-mail FPR 3.1\% [1.2, 6.5] by sender bootstrap. & --- \\
+\textbf{R12} & \textbf{MUST} & Train at least three random seeds and report mean $\pm$ sd, or an ensemble. & Selective reporting of a lucky run & Per-seed results; mean $\pm$ sd & IWSPA-AP synthetic recall ranged from 78.0\% to 90.6\% across seeds. & Biased parameter selection \\
+\textbf{R13} & \textbf{SHOULD} & Report the model, hyperparameters, hardware and training time; release code and split lists. & Irreproducible results & Configuration table; repository link & Table 3; repository [to add]. & --- \\
+\addlinespace
+\multicolumn{7}{@{}l}{\textbf{\textit{D. Privacy}}} \\
+\textbf{R14} & \textbf{MUST} & Use private mailboxes only with consent; mask personal data on the owner's device; share only masked text and aggregate results. & Harm to the account holder and to third-party senders & Consent statement, masking method, residual-PII check, data statement & Raw mail never left the owner's computer; an automated check found no remaining owner names, addresses, URLs, phone, PAN or Aadhaar numbers. & --- (data minimisation: GDPR Art. 5(1)(c); India DPDP Act 2023) \\
+\bottomrule
+\end{tabularx}
+\par\smallskip\begin{minipage}{\textwidth}\raggedright\scriptsize
+Pitfall names follow Arp et al. [11]. FPR, false-positive rate; AUC, area under the ROC curve; AP, average precision; PII, personally identifiable information.
+\end{minipage}
+\end{table*}

@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this code or protocol, please cite the article."
+title: "[paper title]"
+authors:
+  - family-names: "Nagappan"
+    given-names: "Mageshkumar"
+version: "1.0.0"
+license: MIT
+repository-code: "https://github.com/mageshkumarns19-code/mailtrace-email-eval"

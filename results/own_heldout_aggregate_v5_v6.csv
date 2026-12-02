@@ -1,0 +1,3 @@
+model,n,false_alarm_rate,flagged,as_phishing,as_spam,per_sender_false_alarm_rate,senders_with_false_alarm,median_p_legitimate,minutes
+deberta_seed42,863,0.9293,802,800,2,0.8699,79/87,0.0,7.2
+deberta_v6_seed42,863,0.8853,764,707,57,0.7867,75/87,0.0,7.2

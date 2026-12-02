@@ -1,0 +1,11 @@
+,Seed 42,Seed 123,Seed 2026,Ensemble
+In-dist. test: macro-F1,0.985,0.984,0.983,0.985
+PhishFuzzer: macro-F1,0.730,0.727,0.748,0.750
+PhishFuzzer: FPR (%) ↓,19.2,21.1,18.6,17.9
+PhishFuzzer: ROC-AUC,0.928,0.945,0.914,0.945
+Real Gmail: FPR (%) ↓,3.6,3.9,2.7,3.1
+Real Gmail: per-sender FPR (%) ↓,11.6,7.3,8.2,8.8
+Nazario 23–25: phishing recall (%),95.8,92.5,94.5,95.4
+IWSPA-AP synth.: malicious recall (%),90.6,78.0,84.8,85.9
+IWSPA-AP adv.: macro-F1,0.582,0.590,0.680,0.624
+IWSPA-AP adv.: FPR (%) ↓,71.7,65.1,60.4,67.9

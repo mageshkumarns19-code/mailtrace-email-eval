@@ -1,0 +1,17 @@
+# Never commit personal mail, credentials or large binaries
+*.mbox
+takeout*/
+own/
+*own_heldout*.parquet
+PRIVATE_*
+kaggle.json
+.env
+*.safetensors
+*.bin
+*.pt
+*.zip
+*.tgz
+data/raw/
+data/prepared*/
+__pycache__/
+.ipynb_checkpoints/

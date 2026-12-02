@@ -1,0 +1,6 @@
+run,train_emails,epochs,train_hours,gpu_eval_emails_per_s,params,cpu_s_per_email (2 vCPU)
+v5,50068,5.0,3.43,70.8,184M,0.5
+v6,63877,5.0,4.91,62.2,184M,0.5
+v6own s42,66870,5.0,4.68,71.6,184M,0.5
+v6own s123,66870,5.0,4.86,67.6,184M,0.5
+v6own s2026,66870,5.0,4.7,70.0,184M,0.5
